@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-icon">₹</div>
+                <div>
+                    <h1 class="app-title">Loan Management System</h1>
+                    <p class="app-tagline">Smart lending, transparent tracking</p>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-card">
+                    <span class="stat-value" id="totalInvestors">0</span>
+                    <span class="stat-label">Investors</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="totalCommission">₹0</span>
+                    <span class="stat-label">Total Commission</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="activeLoans">0</span>
+                    <span class="stat-label">Active Loans</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="people-section">
+            <section class="module investor-module">
+                <div class="module-header investor-header">
+                    <h2 class="module-title"><span class="icon">💼</span> Investors</h2>
+                    <button class="btn btn-primary btn-small" onclick="toggleInvestorForm()">+ Add Investor</button>
+                </div>
+                <div class="form-container" id="investorFormContainer" style="display: none;">
+                    <form id="investorForm" class="entity-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="investorName">Investor Name *</label>
+                                <input type="text" id="investorName" placeholder="Enter full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="investorPhone">Phone Number *</label>
+                                <input type="tel" id="investorPhone" placeholder="10-digit number" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="investorCapital">Available Capital (₹) *</label>
+                            <input type="number" id="investorCapital" placeholder="Enter amount" min="0" step="1000" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">Save Investor</button>
+                            <button type="button" class="btn btn-secondary" onclick="toggleInvestorForm()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="list-container">
+                    <div id="investorsList" class="entities-list">
+                        <div class="empty-state">
+                            <span class="empty-icon">💼</span>
+                            <p>No investors yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="module borrower-module">
+                <div class="module-header borrower-header">
+                    <h2 class="module-title"><span class="icon">👥</span> Loan Takers</h2>
+                    <button class="btn btn-primary btn-small" onclick="toggleBorrowerForm()">+ Add Borrower</button>
+                </div>
+                <div class="form-container" id="borrowerFormContainer" style="display: none;">
+                    <form id="borrowerForm" class="entity-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="borrowerName">Borrower Name *</label>
+                                <input type="text" id="borrowerName" placeholder="Enter full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="borrowerPhone">Phone Number *</label>
+                                <input type="tel" id="borrowerPhone" placeholder="10-digit number" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="borrowerAddress">Address (Optional)</label>
+                            <input type="text" id="borrowerAddress" placeholder="Enter address">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">Save Borrower</button>
+                            <button type="button" class="btn btn-secondary" onclick="toggleBorrowerForm()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="list-container">
+                    <div id="borrowersList" class="entities-list">
+                        <div class="empty-state">
+                            <span class="empty-icon">👥</span>
+                            <p>No borrowers yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section class="module loan-creation-module">
+            <div class="module-header loan-header">
+                <h2 class="module-title"><span class="icon">💸</span> Create New Loan</h2>
+            </div>
+
+            <form id="loanForm" class="loan-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="loanInvestor">Select Investor *</label>
+                        <select id="loanInvestor" required><option value="">Choose an investor...</option></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loanBorrower">Select Borrower *</label>
+                        <select id="loanBorrower" required><option value="">Choose a borrower...</option></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loanAmount">Loan Amount (₹) *</label>
+                        <input type="number" id="loanAmount" placeholder="Enter amount" min="1000" step="1000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Interest Details *</label>
+                        <div class="input-group-row">
+                            <input type="number" id="interestRate" placeholder="Rate" min="0.1" step="0.1" style="flex: 1;" required>
+                            <select id="interestFrequency" style="flex: 1.5;" required>
+                                <option value="monthly">Monthly (%)</option>
+                                <option value="yearly">Yearly (% p.a.)</option>
+                                <option value="weekly">Weekly (%)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="commissionRate">My Commission (% of Interest) *</label>
+                        <input type="number" id="commissionRate" placeholder="e.g. 5" min="0" max="100" step="0.5" value="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loanDuration">Duration (Months) *</label>
+                        <input type="number" id="loanDuration" placeholder="e.g., 12" min="1" max="360" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="startDate">Start Date *</label>
+                        <input type="date" id="startDate" required>
+                    </div>
+                </div>
+
+                <div class="calculation-display">
+                    <h3 class="calc-title">Loan Breakdown</h3>
+                    <div class="calc-grid">
+                        <div class="calc-item">
+                            <span class="calc-label">Total Interest Generated</span>
+                            <span class="calc-value" id="totalInterest">₹0</span>
+                        </div>
+                        <div class="calc-item commission-item">
+                            <span class="calc-label">My Commission</span>
+                            <span class="calc-value" id="calcCommission">₹0</span>
+                        </div>
+                        <div class="calc-item investor-item">
+                            <span class="calc-label">Net To Investor</span>
+                            <span class="calc-value" id="calcInvestorShare">₹0</span>
+                        </div>
+                        <div class="calc-item highlight">
+                            <span class="calc-label">Borrower Pays (Total)</span>
+                            <span class="calc-value" id="totalPayable">₹0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions centered">
+                    <button type="submit" class="btn btn-primary btn-large">Create Loan</button>
+                    <button type="reset" class="btn btn-secondary">Clear Form</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="module loans-table-module">
+            <div class="module-header table-header">
+                <h2 class="module-title"><span class="icon">📊</span> Active Loans</h2>
+                <div class="table-controls">
+                    <input type="text" id="searchLoans" placeholder="Search by name..." class="search-input">
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="loans-table" id="loansTable">
+                    <thead>
+                        <tr>
+                            <th>Borrower</th>
+                            <th>Amount</th>
+                            <th>Rate / Freq</th>
+                            <th>Total Interest</th>
+                            <th>My Comm.</th>
+                            <th>Total Payable</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="loansTableBody">
+                        <tr class="empty-row">
+                            <td colspan="9">
+                                <div class="empty-state">
+                                    <span class="empty-icon">📊</span>
+                                    <p>No loans created yet.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalTitle">Confirm Action</h3>
+            <p id="modalMessage">Are you sure?</p>
+            <div class="modal-actions">
+                <button class="btn btn-danger" id="modalConfirm">Confirm</button>
+                <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
